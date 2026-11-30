@@ -19,6 +19,8 @@
 
 ### 🫒 About me
 
+<img align="right" height="100" src="assets/mascot.gif" alt="" />
+
 ```ts
 const lucas = {
   education: "Computer Engineering @ PUC-Campinas",
