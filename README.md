@@ -17,7 +17,7 @@
 
 ---
 
-### 🫒 About me
+### 🌿 About me
 
 <img align="right" height="130" src="assets/mascot.png" alt="" />
 
