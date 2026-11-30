@@ -50,6 +50,64 @@ const lucas = {
   </tr>
 </table>
 
+### 🧪 Featured project: MonitorTemp (undergraduate thesis)
+
+<i>MonitorTemp: IoT system for continuous temperature and humidity monitoring in the transport of immunobiologicals</i> · PUC-Campinas, 2026
+
+An IoT, SaaS-style system that keeps an eye on the **vaccine cold chain** (2–8 °C, ANVISA RDC 430/2020) for health centers, carriers and manufacturers. Battery-powered sensor nodes read temperature, humidity and lid opening, and send compact binary packets over **LoRa**. Alerts fire as soon as readings drift. Humidity is studied as a complementary **early-warning signal**, still being validated with data from the device itself.
+
+```text
+ESP32 sensor node      DS18B20 ×2 · DHT22 · lid switch
+   │  LoRa 915 MHz · 24-byte binary packet · CRC-16
+   ▼
+Raspberry Pi gateway   GPS · Mosquitto · Node-RED · InfluxDB
+   │  MQTT → HTTPS
+   ▼
+FastAPI cloud API      PostgreSQL · Redis · Docker on Azure
+   │
+   ▼
+Web + Android app      Expo / React Native
+```
+
+<p align="left">
+  <img src="https://img.shields.io/badge/ESP32-556B2F?style=for-the-badge&logo=espressif&logoColor=F5F5DC" alt="ESP32" />
+  <img src="https://img.shields.io/badge/LoRa-556B2F?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGNURDIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIgZmlsbD0iI0Y1RjVEQyIvPjxwYXRoIGQ9Ik04LjUgOC41YTUgNSAwIDAgMCAwIDdNMTUuNSA4LjVhNSA1IDAgMCAxIDAgN001LjYgNS42YTkgOSAwIDAgMCAwIDEyLjhNMTguNCA1LjZhOSA5IDAgMCAxIDAgMTIuOCIvPjwvc3ZnPg%3D%3D&logoColor=F5F5DC" alt="LoRa" />
+  <img src="https://img.shields.io/badge/Raspberry_Pi-556B2F?style=for-the-badge&logo=raspberrypi&logoColor=F5F5DC" alt="Raspberry Pi" />
+  <img src="https://img.shields.io/badge/C%2B%2B-556B2F?style=for-the-badge&logo=cplusplus&logoColor=F5F5DC" alt="C++" />
+  <img src="https://img.shields.io/badge/Python-556B2F?style=for-the-badge&logo=python&logoColor=F5F5DC" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-556B2F?style=for-the-badge&logo=fastapi&logoColor=F5F5DC" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-556B2F?style=for-the-badge&logo=postgresql&logoColor=F5F5DC" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Redis-556B2F?style=for-the-badge&logo=redis&logoColor=F5F5DC" alt="Redis" />
+  <img src="https://img.shields.io/badge/MQTT-556B2F?style=for-the-badge&logo=mqtt&logoColor=F5F5DC" alt="MQTT" />
+  <img src="https://img.shields.io/badge/Node--RED-556B2F?style=for-the-badge&logo=nodered&logoColor=F5F5DC" alt="Node-RED" />
+  <img src="https://img.shields.io/badge/InfluxDB-556B2F?style=for-the-badge&logo=influxdb&logoColor=F5F5DC" alt="InfluxDB" />
+  <img src="https://img.shields.io/badge/Expo-556B2F?style=for-the-badge&logo=expo&logoColor=F5F5DC" alt="Expo" />
+  <img src="https://img.shields.io/badge/Docker-556B2F?style=for-the-badge&logo=docker&logoColor=F5F5DC" alt="Docker" />
+  <img src="https://img.shields.io/badge/Azure-556B2F?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI0Y1RjVEQyIgZD0iTTcgMTloMTAuNWE0LjUgNC41IDAgMCAwIC42LTguOTZBNiA2IDAgMCAwIDYuNCA5LjEgNSA1IDAgMCAwIDcgMTl6Ii8%2BPC9zdmc%2B&logoColor=F5F5DC" alt="Azure" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="assets/tcc/system-360-large.gif"><img src="assets/tcc/system-360.gif" width="100%" alt="Rotating 3D render of the MonitorTemp sensor box and gateway" /></a><br>
+      <sub>Sensor box and LoRa gateway · click to enlarge</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="assets/tcc/sensor-board-360-large.gif"><img src="assets/tcc/sensor-board-360.gif" width="100%" alt="Rotating 3D render of the ESP32 + LoRa sensor board" /></a><br>
+      <sub>ESP32 + LoRa sensor board · click to enlarge</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub>🤖 The 3D models were AI-generated from real photos of the physical prototype.</sub></p>
+
+<p align="center">
+  <a href="assets/tcc/MonitorTemp-TCC-2026.pdf"><img src="https://img.shields.io/badge/Read_the_paper-PDF-556B2F?style=for-the-badge&logo=readthedocs&logoColor=F5F5DC&labelColor=3B4A1E" alt="Read the paper (PDF)" /></a><br>
+  <sub>Full paper in Portuguese, with an English abstract.</sub>
+</p>
+
+<sub>🔒 The firmware, gateway, backend and app repositories are private while the thesis is in progress.</sub>
+
 ### 🛠️ Tech stack
 
 <p align="left"><b>Languages</b><br>
@@ -59,7 +117,7 @@ const lucas = {
 <p align="left"><b>Hardware & IoT</b><br>
   <img src="https://skillicons.dev/icons?i=arduino,raspberrypi&theme=dark" alt="Hardware" />
   <img src="https://img.shields.io/badge/ESP32-556B2F?style=for-the-badge&logo=espressif&logoColor=F5F5DC" alt="ESP32" height="48" />
-  <img src="https://img.shields.io/badge/LoRa-556B2F?style=for-the-badge&logo=semtech&logoColor=F5F5DC" alt="LoRa" height="48" />
+  <img src="https://img.shields.io/badge/LoRa-556B2F?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGNURDIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIgZmlsbD0iI0Y1RjVEQyIvPjxwYXRoIGQ9Ik04LjUgOC41YTUgNSAwIDAgMCAwIDdNMTUuNSA4LjVhNSA1IDAgMCAxIDAgN001LjYgNS42YTkgOSAwIDAgMCAwIDEyLjhNMTguNCA1LjZhOSA5IDAgMCAxIDAgMTIuOCIvPjwvc3ZnPg%3D%3D&logoColor=F5F5DC" alt="LoRa" height="48" />
 </p>
 
 <p align="left"><b>Frameworks & Libraries</b><br>
