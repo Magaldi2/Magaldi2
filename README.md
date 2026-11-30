@@ -19,7 +19,7 @@
 
 ### 🫒 About me
 
-<img align="right" height="100" src="assets/mascot.gif" alt="" />
+<img align="right" height="130" src="assets/mascot.png" alt="" />
 
 ```ts
 const lucas = {
