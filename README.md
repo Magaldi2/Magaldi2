@@ -23,10 +23,10 @@
 
 ```ts
 const lucas = {
-  education: "Computer Engineering @ PUC-Campinas",
-  focus:     ["Internet of Things", "Artificial Intelligence", "Full-Stack Development"],
+  education: "Computer Engineering",
+  focus:     ["IoT", "AI", "Full-Stack Development", "Embedded Systems"],
   hardware:  ["ESP32", "LoRa", "Microcontrollers", "Prototyping"],
-  software:  ["PHP", "Python", "C/C++", "Java", "TypeScript", "Go"],
+  software:  ["JavaScript", "Python", "C/C++", "Java", "TypeScript", "Go"],
   learning:  "to connect sensors, AI models and web apps into a single system",
 };
 ```
