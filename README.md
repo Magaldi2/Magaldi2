@@ -24,7 +24,7 @@ const lucas = {
   education: "Computer Engineering @ PUC-Campinas",
   focus:     ["Internet of Things", "Artificial Intelligence", "Full-Stack Development"],
   hardware:  ["ESP32", "LoRa", "Microcontrollers", "Prototyping"],
-  software:  ["Python", "Java", "C", "JavaScript", "Dart"],
+  software:  ["PHP", "Python", "C/C++", "Java", "TypeScript", "Go"],
   learning:  "to connect sensors, AI models and web apps into a single system",
 };
 ```
@@ -51,7 +51,7 @@ const lucas = {
 ### 🛠️ Tech stack
 
 <p align="left"><b>Languages</b><br>
-  <img src="https://skillicons.dev/icons?i=c,python,java,js,php,dart,html,css&theme=dark" alt="Languages" />
+  <img src="https://skillicons.dev/icons?i=c,cpp,python,java,js,ts,php,go,dart,html,css&theme=dark" alt="Languages" />
 </p>
 
 <p align="left"><b>Hardware & IoT</b><br>
@@ -82,11 +82,11 @@ const lucas = {
 </p>
 
 <p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Magaldi2&bg_color=1B2110&color=E8E8D0&line=8A9A5B&point=A9BA6B&area=true&area_color=556B2F&hide_border=false&radius=10&title_color=A9BA6B&custom_title=Contribution%20activity" alt="Activity graph" />
-</p>
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=Magaldi2&theme=discord&no-frame=true&no-bg=true&margin-w=6&column=7" alt="Trophies" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Magaldi2/Magaldi2/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Magaldi2/Magaldi2/output/github-snake.svg" />
+    <img width="100%" alt="Contribution snake" src="https://raw.githubusercontent.com/Magaldi2/Magaldi2/output/github-snake-dark.svg" />
+  </picture>
 </p>
 
 ---
