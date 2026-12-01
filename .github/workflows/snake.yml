@@ -24,7 +24,7 @@ jobs:
             dist/github-snake-dark.svg?palette=github-dark&color_snake=#A9BA6B&color_dots=#161B22,#3B4A1E,#556B2F,#8A9A5B,#A9BA6B
 
       - name: Publish to output branch
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
           build_dir: dist
