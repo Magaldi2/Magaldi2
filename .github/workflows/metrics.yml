@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # METRICS_TOKEN (a read-only personal token) adds private repositories
       # and contributions; without it only public data is counted.
@@ -32,14 +32,14 @@ jobs:
             echo "### Profile metrics"
             echo "Private token configured: $HAS_PRIVATE_TOKEN"
             echo '```'
-            echo "$summary"
+            echo "$summary" | tail -n 1
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
       # Pull requests only check that the cards build; publishing happens on main.
       - name: Publish to metrics branch
         if: github.event_name != 'pull_request'
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: metrics
           build_dir: dist
