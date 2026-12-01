@@ -26,6 +26,9 @@ BG, BORDER, TITLE, TEXT, MUTED, ACCENT, RING = (
 LANG_COLORS = ["#A9BA6B", "#8A9A5B", "#C5D09A", "#6B7F3A", "#D8E0B5", "#556B2F", "#7A8C4A"]
 FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif"
 TOP_LANGS = 6
+# Left out of the languages card: notebooks store outputs (including images)
+# inline, so their byte size dwarfs real source code.
+HIDDEN_LANGS = {"Jupyter Notebook"}
 
 
 # ---------------------------------------------------------------- data
@@ -65,6 +68,7 @@ def collect(token, login, as_viewer):
           issues { totalCount }
           contributionsCollection {
             totalCommitContributions
+            restrictedContributionsCount
             contributionCalendar { totalContributions }
           }""", v)
 
@@ -111,7 +115,10 @@ def collect(token, login, as_viewer):
     return {
         "name": profile["name"] or profile["login"],
         "login": profile["login"],
-        "commits": profile["contributionsCollection"]["totalCommitContributions"],
+        # Private contributions are only reported as an aggregate count, so they
+        # are added to the commits (as github-readme-stats does with count_private).
+        "commits": profile["contributionsCollection"]["totalCommitContributions"]
+                   + profile["contributionsCollection"]["restrictedContributionsCount"],
         "contributions_year": profile["contributionsCollection"]["contributionCalendar"]["totalContributions"],
         "prs": profile["pullRequests"]["totalCount"],
         "issues": profile["issues"]["totalCount"],
@@ -207,8 +214,9 @@ def stats_svg(d):
 
 
 def langs_svg(d):
-    total = sum(d["languages"].values()) or 1
-    ranked = sorted(d["languages"].items(), key=lambda kv: kv[1], reverse=True)
+    shown = {k: v for k, v in d["languages"].items() if k not in HIDDEN_LANGS}
+    total = sum(shown.values()) or 1
+    ranked = sorted(shown.items(), key=lambda kv: kv[1], reverse=True)
     top = ranked[:TOP_LANGS]
     rest = sum(v for _, v in ranked[TOP_LANGS:])
     if rest:
