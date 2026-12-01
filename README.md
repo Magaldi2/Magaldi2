@@ -1,6 +1,6 @@
 <!-- ============ HEADER ============ -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:3B4A1E,50:556B2F,100:8A9A5B&height=200&section=header&text=Lucas%20Magaldi&fontSize=52&fontColor=F5F5DC&fontAlignY=36&desc=Computer%20Engineering%20%E2%80%A2%20AI%20%E2%80%A2%20IoT%20%E2%80%A2%20Full-Stack&descAlignY=58&descSize=18&animation=fadeIn" alt="Lucas Magaldi" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:3B4A1E,50:556B2F,100:8A9A5B&height=200&section=header&text=Lucas%20Magaldi&fontSize=52&fontColor=F5F5DC&fontAlignY=36&desc=Computer%20Engineer%20%E2%80%A2%20AI%20%E2%80%A2%20IoT%20%E2%80%A2%20Full-Stack&descAlignY=58&descSize=18&animation=fadeIn" alt="Lucas Magaldi" />
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 ```ts
 const lucas = {
-  education: "Computer Engineering",
+  education: "Computer Engineering · PUC-Campinas",
   focus:     ["IoT", "AI", "Full-Stack Development", "Embedded Systems"],
   hardware:  ["ESP32", "LoRa", "Microcontrollers", "Prototyping"],
   software:  ["JavaScript", "Python", "C/C++", "Java", "TypeScript", "Go"],
