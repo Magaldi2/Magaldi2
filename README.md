@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://github.com/Magaldi2">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=8A9A5B&center=true&vCenter=true&width=560&lines=Hi!+I'm+Lucas+%F0%9F%91%8B;Computer+Engineering+student;Building+projects+with+ESP32+and+LoRa+%F0%9F%93%A1;Exploring+Artificial+Intelligence+%F0%9F%A4%96;From+hardware+to+deploy+%F0%9F%9A%80" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=8A9A5B&center=true&vCenter=true&width=560&lines=Hi!+I'm+Lucas+%F0%9F%91%8B;Computer+Engineer;Building+projects+with+ESP32+and+LoRa+%F0%9F%93%A1;Exploring+Artificial+Intelligence+%F0%9F%A4%96;From+hardware+to+deploy+%F0%9F%9A%80" alt="Typing SVG" />
   </a>
 </p>
 
