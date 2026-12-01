@@ -41,39 +41,49 @@ def gql(token, query, variables):
     return body["data"]
 
 
-def collect(token, login):
-    profile = gql(token, """
-      query($login: String!) {
-        user(login: $login) {
+def query(token, as_viewer, body, variables=None, decls=()):
+    """Run `body` under `viewer` (the token owner, which includes private data)
+    or under `user(login: $login)`, and return that root object."""
+    variables = dict(variables or {})
+    decls = list(decls)
+    if as_viewer:
+        variables.pop("login", None)
+        root = "viewer"
+    else:
+        decls.insert(0, "$login: String!")
+        root = "user(login: $login)"
+    head = f"query({', '.join(decls)})" if decls else "query"
+    data = gql(token, f"{head} {{ {root} {{ {body} }} }}", variables)
+    return data["viewer" if as_viewer else "user"]
+
+
+def collect(token, login, as_viewer):
+    v = {"login": login}
+    profile = query(token, as_viewer, """
           name login createdAt
           pullRequests { totalCount }
           issues { totalCount }
-          repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, REPOSITORY]) { totalCount }
           contributionsCollection {
             totalCommitContributions
             contributionCalendar { totalContributions }
-          }
-        }
-      }""", {"login": login})["user"]
+          }""", v)
 
-    langs, stars, repos, cursor = {}, 0, 0, None
+    langs, stars, repos, private, cursor = {}, 0, 0, 0, None
     while True:
-        page = gql(token, """
-          query($login: String!, $cursor: String) {
-            user(login: $login) {
+        page = query(token, as_viewer, """
               repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, isFork: false) {
                 pageInfo { hasNextPage endCursor }
                 nodes {
                   stargazerCount
+                  isPrivate
                   languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
                     edges { size node { name } }
                   }
                 }
-              }
-            }
-          }""", {"login": login, "cursor": cursor})["user"]["repositories"]
+              }""", {**v, "cursor": cursor}, ["$cursor: String"])["repositories"]
         for repo in page["nodes"]:
             repos += 1
+            private += repo["isPrivate"]
             stars += repo["stargazerCount"]
             for edge in repo["languages"]["edges"]:
                 name = edge["node"]["name"]
@@ -91,8 +101,7 @@ def collect(token, login):
         to = f"{year}-12-31T23:59:59Z" if year < today.year else f"{today.isoformat()}T23:59:59Z"
         fields.append(f'y{year}: contributionsCollection(from: "{frm}", to: "{to}") '
                       '{ contributionCalendar { weeks { contributionDays { date contributionCount } } } }')
-    cal = gql(token, "query($login: String!) { user(login: $login) { %s } }" % " ".join(fields),
-              {"login": login})["user"]
+    cal = query(token, as_viewer, " ".join(fields), v)
     days = {}
     for block in cal.values():
         for week in block["contributionCalendar"]["weeks"]:
@@ -106,9 +115,9 @@ def collect(token, login):
         "contributions_year": profile["contributionsCollection"]["contributionCalendar"]["totalContributions"],
         "prs": profile["pullRequests"]["totalCount"],
         "issues": profile["issues"]["totalCount"],
-        "contributed_to": profile["repositoriesContributedTo"]["totalCount"],
         "stars": stars,
         "repos": repos,
+        "private_repos": private,
         "languages": langs,
         "days": days,
         "today": today.isoformat(),
@@ -186,7 +195,7 @@ def ring(cx, cy, r, label_big, label_small):
 def stats_svg(d):
     rows = [("Commits (last year)", d["commits"]), ("Pull requests", d["prs"]),
             ("Issues", d["issues"]), ("Stars earned", d["stars"]),
-            ("Contributed to", d["contributed_to"])]
+            ("Repositories", d["repos"])]
     body = ""
     for i, (label, value) in enumerate(rows):
         y = 70 + i * 25
@@ -223,7 +232,8 @@ def langs_svg(d):
 
 def streak_svg(d):
     total, current, cur_rng, longest, long_rng = streaks(d["days"], d["today"])
-    first = min(d["days"]) if d["days"] else d["today"]
+    active = [day for day, n in d["days"].items() if n > 0]
+    first = min(active) if active else d["today"]
     col = 495 / 3
 
     def stat(cx, big, label, sub):
@@ -259,7 +269,19 @@ def main():
         token, login = os.environ.get("GH_TOKEN"), os.environ.get("GH_USER")
         if not token or not login:
             sys.exit("GH_TOKEN and GH_USER must be set")
-        data = collect(token, login)
+        personal = os.environ.get("HAS_PRIVATE_TOKEN") == "true"
+        # A personal token is queried as its owner (`viewer`), which is what
+        # exposes private repositories and contributions.
+        owner = gql(token, "query { viewer { login } }", {})["viewer"]["login"] if personal else None
+        as_viewer = owner is not None and owner.lower() == login.lower()
+        data = collect(token, login, as_viewer)
+        data["status"] = {
+            "token": "personal" if personal else "default",
+            "token_owner_matches": as_viewer,
+            "repos": data["repos"],
+            "private_repos": data["private_repos"],
+            "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        }
     if args.dump:
         with open(args.dump, "w") as f:
             json.dump(data, f)
@@ -269,9 +291,17 @@ def main():
                       ("streak.svg", streak_svg(data))]:
         with open(os.path.join(args.out, name), "w") as f:
             f.write(svg)
+    if "status" in data:
+        # Non-sensitive diagnostics, published next to the cards
+        with open(os.path.join(args.out, "status.json"), "w") as f:
+            json.dump(data["status"], f, indent=2)
 
     total, current, _, longest, _ = streaks(data["days"], data["today"])
-    print(f"repos={data['repos']} languages={len(data['languages'])} stars={data['stars']} "
+    if os.environ.get("HAS_PRIVATE_TOKEN") == "true" and not data.get("private_repos"):
+        # GitHub Actions annotation: visible on the run page
+        print("::warning::METRICS_TOKEN is set but no private repositories were found; "
+              "check that the token has access to all repositories.")
+    print(f"repos={data['repos']} private_repos={data.get('private_repos', 0)} languages={len(data['languages'])} stars={data['stars']} "
           f"commits_last_year={data['commits']} contributions_total={total} "
           f"current_streak={current} longest_streak={longest}")
 
