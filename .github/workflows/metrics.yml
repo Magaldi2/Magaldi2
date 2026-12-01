@@ -1,0 +1,47 @@
+name: Generate profile metrics
+
+on:
+  schedule:
+    - cron: "37 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # METRICS_TOKEN (a read-only personal token) adds private repositories
+      # and contributions; without it only public data is counted.
+      - name: Generate metric cards (olive theme)
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+          GH_USER: ${{ github.repository_owner }}
+          HAS_PRIVATE_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}
+        run: |
+          summary=$(python3 .github/scripts/metrics.py --out dist)
+          echo "$summary"
+          {
+            echo "### Profile metrics"
+            echo "Private token configured: $HAS_PRIVATE_TOKEN"
+            echo '```'
+            echo "$summary"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Pull requests only check that the cards build; publishing happens on main.
+      - name: Publish to metrics branch
+        if: github.event_name != 'pull_request'
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: metrics
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

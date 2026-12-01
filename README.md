@@ -164,12 +164,12 @@ Web + Android app      Expo / React Native
 ### 📊 GitHub metrics
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Magaldi2&show_icons=true&include_all_commits=true&count_private=true&hide_border=false&bg_color=1B2110&title_color=A9BA6B&icon_color=8A9A5B&text_color=E8E8D0&border_color=556B2F&border_radius=10" alt="GitHub stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Magaldi2&layout=compact&langs_count=8&bg_color=1B2110&title_color=A9BA6B&text_color=E8E8D0&border_color=556B2F&border_radius=10" alt="Top languages" />
+  <img height="170" src="https://raw.githubusercontent.com/Magaldi2/Magaldi2/metrics/stats.svg" alt="GitHub stats" />
+  <img height="170" src="https://raw.githubusercontent.com/Magaldi2/Magaldi2/metrics/top-langs.svg" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=Magaldi2&background=1B2110&border=556B2F&ring=8A9A5B&fire=A9BA6B&currStreakNum=E8E8D0&sideNums=E8E8D0&currStreakLabel=A9BA6B&sideLabels=A9BA6B&dates=9AA27A&border_radius=10" alt="Contribution streak" />
+  <img src="https://raw.githubusercontent.com/Magaldi2/Magaldi2/metrics/streak.svg" alt="Contribution streak" />
 </p>
 
 <p align="center">
