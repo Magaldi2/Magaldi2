@@ -111,25 +111,52 @@ Web + Android app      Expo / React Native
 ### 🛠️ Tech stack
 
 <p align="left"><b>Languages</b><br>
-  <img src="https://skillicons.dev/icons?i=c,cpp,python,java,js,ts,php,go,dart,html,css&theme=dark" alt="Languages" />
+  <img src="https://img.shields.io/badge/C-556B2F?style=for-the-badge&logo=c&logoColor=F5F5DC" alt="C" />
+  <img src="https://img.shields.io/badge/C%2B%2B-556B2F?style=for-the-badge&logo=cplusplus&logoColor=F5F5DC" alt="C++" />
+  <img src="https://img.shields.io/badge/Python-556B2F?style=for-the-badge&logo=python&logoColor=F5F5DC" alt="Python" />
+  <img src="https://img.shields.io/badge/Java-556B2F?style=for-the-badge&logo=openjdk&logoColor=F5F5DC" alt="Java" />
+  <img src="https://img.shields.io/badge/JavaScript-556B2F?style=for-the-badge&logo=javascript&logoColor=F5F5DC" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-556B2F?style=for-the-badge&logo=typescript&logoColor=F5F5DC" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/PHP-556B2F?style=for-the-badge&logo=php&logoColor=F5F5DC" alt="PHP" />
+  <img src="https://img.shields.io/badge/Go-556B2F?style=for-the-badge&logo=go&logoColor=F5F5DC" alt="Go" />
+  <img src="https://img.shields.io/badge/Dart-556B2F?style=for-the-badge&logo=dart&logoColor=F5F5DC" alt="Dart" />
+  <img src="https://img.shields.io/badge/HTML5-556B2F?style=for-the-badge&logo=html5&logoColor=F5F5DC" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS-556B2F?style=for-the-badge&logo=css&logoColor=F5F5DC" alt="CSS" />
 </p>
 
 <p align="left"><b>Hardware & IoT</b><br>
-  <img src="https://skillicons.dev/icons?i=arduino,raspberrypi&theme=dark" alt="Hardware" />
-  <img src="https://img.shields.io/badge/ESP32-556B2F?style=for-the-badge&logo=espressif&logoColor=F5F5DC" alt="ESP32" height="48" />
-  <img src="https://img.shields.io/badge/LoRa-556B2F?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGNURDIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIgZmlsbD0iI0Y1RjVEQyIvPjxwYXRoIGQ9Ik04LjUgOC41YTUgNSAwIDAgMCAwIDdNMTUuNSA4LjVhNSA1IDAgMCAxIDAgN001LjYgNS42YTkgOSAwIDAgMCAwIDEyLjhNMTguNCA1LjZhOSA5IDAgMCAxIDAgMTIuOCIvPjwvc3ZnPg%3D%3D&logoColor=F5F5DC" alt="LoRa" height="48" />
-  <img src="https://img.shields.io/badge/MQTT-556B2F?style=for-the-badge&logo=mqtt&logoColor=F5F5DC" alt="MQTT" height="48" />
-  <img src="https://img.shields.io/badge/Node--RED-556B2F?style=for-the-badge&logo=nodered&logoColor=F5F5DC" alt="Node-RED" height="48" />
+  <img src="https://img.shields.io/badge/Arduino-556B2F?style=for-the-badge&logo=arduino&logoColor=F5F5DC" alt="Arduino" />
+  <img src="https://img.shields.io/badge/Raspberry_Pi-556B2F?style=for-the-badge&logo=raspberrypi&logoColor=F5F5DC" alt="Raspberry Pi" />
+  <img src="https://img.shields.io/badge/ESP32-556B2F?style=for-the-badge&logo=espressif&logoColor=F5F5DC" alt="ESP32" />
+  <img src="https://img.shields.io/badge/LoRa-556B2F?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGNURDIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIgZmlsbD0iI0Y1RjVEQyIvPjxwYXRoIGQ9Ik04LjUgOC41YTUgNSAwIDAgMCAwIDdNMTUuNSA4LjVhNSA1IDAgMCAxIDAgN001LjYgNS42YTkgOSAwIDAgMCAwIDEyLjhNMTguNCA1LjZhOSA5IDAgMCAxIDAgMTIuOCIvPjwvc3ZnPg%3D%3D&logoColor=F5F5DC" alt="LoRa" />
+  <img src="https://img.shields.io/badge/MQTT-556B2F?style=for-the-badge&logo=mqtt&logoColor=F5F5DC" alt="MQTT" />
+  <img src="https://img.shields.io/badge/Node--RED-556B2F?style=for-the-badge&logo=nodered&logoColor=F5F5DC" alt="Node-RED" />
 </p>
 
 <p align="left"><b>Frameworks & Libraries</b><br>
-  <img src="https://skillicons.dev/icons?i=react,nodejs,spring,laravel,flask,fastapi,flutter,electron,tailwind&theme=dark" alt="Frameworks" />
-  <img src="https://img.shields.io/badge/Expo-556B2F?style=for-the-badge&logo=expo&logoColor=F5F5DC" alt="Expo" height="48" />
+  <img src="https://img.shields.io/badge/React-556B2F?style=for-the-badge&logo=react&logoColor=F5F5DC" alt="React" />
+  <img src="https://img.shields.io/badge/Node.js-556B2F?style=for-the-badge&logo=nodedotjs&logoColor=F5F5DC" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Spring-556B2F?style=for-the-badge&logo=spring&logoColor=F5F5DC" alt="Spring" />
+  <img src="https://img.shields.io/badge/Laravel-556B2F?style=for-the-badge&logo=laravel&logoColor=F5F5DC" alt="Laravel" />
+  <img src="https://img.shields.io/badge/Flask-556B2F?style=for-the-badge&logo=flask&logoColor=F5F5DC" alt="Flask" />
+  <img src="https://img.shields.io/badge/FastAPI-556B2F?style=for-the-badge&logo=fastapi&logoColor=F5F5DC" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Flutter-556B2F?style=for-the-badge&logo=flutter&logoColor=F5F5DC" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Electron-556B2F?style=for-the-badge&logo=electron&logoColor=F5F5DC" alt="Electron" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-556B2F?style=for-the-badge&logo=tailwindcss&logoColor=F5F5DC" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Expo-556B2F?style=for-the-badge&logo=expo&logoColor=F5F5DC" alt="Expo" />
 </p>
 
 <p align="left"><b>Data & Tools</b><br>
-  <img src="https://skillicons.dev/icons?i=mysql,postgres,redis,docker,azure,git,github,linux,vscode&theme=dark" alt="Tools" />
-  <img src="https://img.shields.io/badge/InfluxDB-556B2F?style=for-the-badge&logo=influxdb&logoColor=F5F5DC" alt="InfluxDB" height="48" />
+  <img src="https://img.shields.io/badge/MySQL-556B2F?style=for-the-badge&logo=mysql&logoColor=F5F5DC" alt="MySQL" />
+  <img src="https://img.shields.io/badge/PostgreSQL-556B2F?style=for-the-badge&logo=postgresql&logoColor=F5F5DC" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Redis-556B2F?style=for-the-badge&logo=redis&logoColor=F5F5DC" alt="Redis" />
+  <img src="https://img.shields.io/badge/InfluxDB-556B2F?style=for-the-badge&logo=influxdb&logoColor=F5F5DC" alt="InfluxDB" />
+  <img src="https://img.shields.io/badge/Docker-556B2F?style=for-the-badge&logo=docker&logoColor=F5F5DC" alt="Docker" />
+  <img src="https://img.shields.io/badge/Azure-556B2F?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI0Y1RjVEQyIgZD0iTTcgMTloMTAuNWE0LjUgNC41IDAgMCAwIC42LTguOTZBNiA2IDAgMCAwIDYuNCA5LjEgNSA1IDAgMCAwIDcgMTl6Ii8%2BPC9zdmc%2B&logoColor=F5F5DC" alt="Azure" />
+  <img src="https://img.shields.io/badge/Git-556B2F?style=for-the-badge&logo=git&logoColor=F5F5DC" alt="Git" />
+  <img src="https://img.shields.io/badge/GitHub-556B2F?style=for-the-badge&logo=github&logoColor=F5F5DC" alt="GitHub" />
+  <img src="https://img.shields.io/badge/Linux-556B2F?style=for-the-badge&logo=linux&logoColor=F5F5DC" alt="Linux" />
+  <img src="https://img.shields.io/badge/VS_Code-556B2F?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGNURDIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOCA3bC01IDUgNSA1TTE2IDdsNSA1LTUgNU0xNCA0bC00IDE2Ii8%2BPC9zdmc%2B&logoColor=F5F5DC" alt="VS Code" />
 </p>
 
 ---
