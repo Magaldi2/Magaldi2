@@ -89,11 +89,11 @@ Web + Android app      Expo / React Native
 <table>
   <tr>
     <td width="50%" align="center">
-      <a href="assets/tcc/system-360-large.gif"><img src="assets/tcc/system-360.gif" width="100%" alt="Rotating 3D render of the MonitorTemp sensor box and gateway" /></a><br>
+      <a href="assets/tcc/system-360-large.webp"><img src="assets/tcc/system-360.webp" width="100%" alt="Rotating 3D render of the MonitorTemp sensor box and gateway" /></a><br>
       <sub>Sensor box and LoRa gateway · click to enlarge</sub>
     </td>
     <td width="50%" align="center">
-      <a href="assets/tcc/sensor-board-360-large.gif"><img src="assets/tcc/sensor-board-360.gif" width="100%" alt="Rotating 3D render of the ESP32 + LoRa sensor board" /></a><br>
+      <a href="assets/tcc/sensor-board-360-large.webp"><img src="assets/tcc/sensor-board-360.webp" width="100%" alt="Rotating 3D render of the ESP32 + LoRa sensor board" /></a><br>
       <sub>ESP32 + LoRa sensor board · click to enlarge</sub>
     </td>
   </tr>
