@@ -5,7 +5,7 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
   push:
-    branches: [main, ccr-05f591f0-lbb0fg]
+    branches: [main]
 
 permissions:
   contents: write
